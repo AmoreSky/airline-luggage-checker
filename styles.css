@@ -1,0 +1,158 @@
+/* airline/styles.css */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #e0eafc, #cfdef3);
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bgMove 20s linear infinite alternate;
+}
+
+@keyframes bgMove {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 100px 100px;
+    }
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 2.5rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    margin: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border: 1.5px solid rgba(127, 156, 245, 0.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #7f9cf5 0%, #5a7be7 100%);
+    opacity: 0.18;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+p{
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+    color: #2d3a4b;
+    margin-bottom: 0.5rem;
+    font-size: 2.1rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+h1::before {
+    content: "\2708";
+    font-size: 2.1rem;
+    color: #5a7be7;
+    margin-right: 0.5rem;
+    animation: planeFly 2.5s infinite linear alternate;
+}
+
+@keyframes planeFly {
+    0% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    100% {
+        transform: translateY(-8px) rotate(10deg);
+    }
+}
+
+label {
+    font-weight: 600;
+    color: #5a7be7;
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.5px;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1.5px solid #cfd8dc;
+    font-size: 1.08rem;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+    transition: box-shadow 0.2s, border 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #5a7be7;
+    box-shadow: 0 0 0 3px #e0eafc;
+}
+
+button {
+    background: linear-gradient(90deg, #7f9cf5, #5a7be7);
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 2px 8px rgba(90, 123, 231, 0.08);
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #5a7be7, #7f9cf5);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 16px rgba(90, 123, 231, 0.16);
+}
+
+.result {
+    background: linear-gradient(90deg, #e0eafc 60%, #cfdef3 100%);
+    border-radius: 10px;
+    padding: 1rem;
+    color: #2d3a4b;
+    text-align: center;
+    font-size: 1.13rem;
+    margin-top: 1rem;
+    box-shadow: 0 2px 8px rgba(127, 156, 245, 0.08);
+    min-height: 2.2em;
+    transition: background 0.3s, color 0.3s;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 1.2rem 0.5rem;
+        max-width: 98vw;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+    }
+}
